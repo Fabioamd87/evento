@@ -59,15 +59,16 @@
             <div class="events">
 
             <?php foreach ($events as $event):
+                //cerco se esiste un organizzatore con quell'id
                 $stmt = $pdo->prepare("SELECT name FROM users WHERE id = ?");
                 $stmt->execute([$event['organizer_id']]);
-                $user = $stmt->fetch(PDO::FETCH_ASSOC);
+                $organizer = $stmt->fetch(PDO::FETCH_ASSOC);
 
-                if ($user){
-                    $organizer = $user;
+                if ($organizer){
+                    ;
                 }
                 else{
-                    $organizer['name'] = '';
+                    $organizer['name'] = '?';
                 }
             ?>
                 <article class="event-card">
@@ -95,23 +96,13 @@
             </div>
             </p>
 
-            <h2>Crea Evento</h2>
-            <form action="new_event.php" method="POST">
-                <input type="text" name="name" placeholder="Nome" required><br>
-                <input type="text" name="city" placeholder="Città" required><br>
-                <input type="date" name="date" placeholder="Data"><br>
-                <label>Con auto?:</label>
-                <select name="car_needed" id="event_type"> <!--rename in car needed -->
-                    <option value="false">No</option>
-                    <option value="true">Si</option>
-                </select><br>
-                <button type="submit">Invia</button>
-            </form>
-
-            <?php if (isset($error)) echo "<p>$error</p>"; ?>
+            <?php if (!empty($user['event_organizer'])): ?>
+                <div style="margin-top: 2rem;">
+                    <a href="create_event.php" class="button primary" style="font-weight: 600; padding: 0.75rem 1.25rem;">+ Crea Nuovo Evento</a>
+                </div>
+            <?php endif; ?>
 
     <footer>
-        Footer
     </footer>
 
     <script>

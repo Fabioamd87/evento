@@ -14,7 +14,9 @@ try {
         name TEXT,
         telegram TEXT,
         city TEXT,
-        birthday DATE
+        birthday DATE,
+        event_organizer BOOLEAN NOT NULL DEFAULT FALSE,
+        admin BOOLEAN NOT NULL DEFAULT FALSE
     )");
 
     // Creazione tabella eventi se non esiste

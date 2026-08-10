@@ -29,6 +29,7 @@ header {
   height: 3.5rem;
   width: 100%;
   background: #fafafa;
+  z-index: 1000;
 }
 
 header .container {

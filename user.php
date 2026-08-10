@@ -91,26 +91,24 @@ if ($user) {
             <section class="event-layout" style="margin-top: 1.5rem;">
                 <article class="event-content">
                     <section class="event-section">
-                        <div class="event-card">
-                            <?php if ($picturepath): ?>
-                                <div style="margin-bottom: 1.5rem; text-align: center;">
-                                    <img src="<?= htmlspecialchars($picturepath) ?>" alt="Foto profilo" width="160" height="160" style="border-radius: 50%; object-fit: cover; border: 2px solid #ddd;">
-                                </div>
+                        <?php if ($picturepath): ?>
+                            <div style="margin-bottom: 1.5rem; text-align: center;">
+                                <img src="<?= htmlspecialchars($picturepath) ?>" alt="Foto profilo" width="160" height="160" style="border-radius: 50%; object-fit: cover; border: 2px solid #ddd;">
+                            </div>
+                        <?php endif; ?>
+
+                        <div class="event-info">
+                            <?php if (!empty($user['city'])): ?>
+                                <div>📍 <strong>Città:</strong> <?= htmlspecialchars($user['city']) ?></div>
                             <?php endif; ?>
 
-                            <div class="event-info">
-                                <?php if (!empty($user['city'])): ?>
-                                    <div>📍 <strong>Città:</strong> <?= htmlspecialchars($user['city']) ?></div>
-                                <?php endif; ?>
+                            <?php if ($age !== null): ?>
+                                <div>🎂 <strong>Età:</strong> <?= $age ?> anni</div>
+                            <?php endif; ?>
 
-                                <?php if ($age !== null): ?>
-                                    <div>🎂 <strong>Età:</strong> <?= $age ?> anni</div>
-                                <?php endif; ?>
-
-                                <?php if (!empty($user['telegram'])): ?>
-                                    <div>✈️ <strong>Telegram:</strong> <a href="https://t.me/<?= htmlspecialchars($user['telegram']) ?>" target="_blank">@<?= htmlspecialchars($user['telegram']) ?></a></div>
-                                <?php endif; ?>
-                            </div>
+                            <?php if (!empty($user['telegram'])): ?>
+                                <div>✈️ <strong>Telegram:</strong> <a href="https://t.me/<?= htmlspecialchars($user['telegram']) ?>" target="_blank">@<?= htmlspecialchars($user['telegram']) ?></a></div>
+                            <?php endif; ?>
                         </div>
                     </section>
                 </article>

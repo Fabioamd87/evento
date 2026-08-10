@@ -123,54 +123,50 @@ foreach ($possible_paths as $path) {
         <section class="event-layout" style="margin-top: 1.5rem;">
             <article class="event-content">
                 <section class="event-section">
-                    <div class="event-card">
-                        <div class="profile-avatar-wrapper">
-                            <div id="profile-avatar-container" style="<?= $picturepath ? '' : 'display: none;' ?>">
-                                <img id="profile-avatar-img" class="profile-avatar-img" src="<?= $picturepath ? htmlspecialchars($picturepath) : '' ?>" alt="Foto profilo">
-                            </div>
-
-                            <div style="margin-top: 1rem;">
-                                <label for="upload" class="button" style="cursor: pointer;">
-                                    📷 Modifica Foto Profilo
-                                </label>
-                                <input type="file" id="upload" accept="image/*" style="display: none;" />
-                            </div>
-
-                            <div class="upload-demo-wrap">
-                                <div id="upload-demo"></div>
-                                <button class="upload-result button primary" style="display: none; margin: 15px auto 0 auto;">💾 Salva Foto</button>
-                                <div id="upload-status" style="margin-top: 10px; font-weight: 500;"></div>
-                            </div>
+                    <div class="profile-avatar-wrapper">
+                        <div id="profile-avatar-container" style="<?= $picturepath ? '' : 'display: none;' ?>">
+                            <img id="profile-avatar-img" class="profile-avatar-img" src="<?= $picturepath ? htmlspecialchars($picturepath) : '' ?>" alt="Foto profilo">
                         </div>
 
-                        <div class="event-info" style="border-top: 1px solid #eee; padding-top: 1.5rem;">
-                            <?php if (!empty($user['city'])): ?>
-                                <div>📍 <strong>Città:</strong> <?= htmlspecialchars($user['city']) ?></div>
-                            <?php endif; ?>
-
-                            <?php if ($age !== null): ?>
-                                <div>🎂 <strong>Età:</strong> <?= $age ?> anni</div>
-                            <?php endif; ?>
-
-                            <?php if (!empty($user['telegram'])): ?>
-                                <div>✈️ <strong>Telegram:</strong> <a href="https://t.me/<?= htmlspecialchars($user['telegram']) ?>" target="_blank">@<?= htmlspecialchars($user['telegram']) ?></a></div>
-                            <?php endif; ?>
+                        <div style="margin-top: 1rem;">
+                            <label for="upload" class="button" style="cursor: pointer;">
+                                📷 Modifica Foto Profilo
+                            </label>
+                            <input type="file" id="upload" accept="image/*" style="display: none;" />
                         </div>
+
+                        <div class="upload-demo-wrap">
+                            <div id="upload-demo"></div>
+                            <button class="upload-result button primary" style="display: none; margin: 15px auto 0 auto;">💾 Salva Foto</button>
+                            <div id="upload-status" style="margin-top: 10px; font-weight: 500;"></div>
+                        </div>
+                    </div>
+
+                    <div class="event-info" style="border-top: 1px solid #eee; padding-top: 1.5rem;">
+                        <?php if (!empty($user['city'])): ?>
+                            <div>📍 <strong>Città:</strong> <?= htmlspecialchars($user['city']) ?></div>
+                        <?php endif; ?>
+
+                        <?php if ($age !== null): ?>
+                            <div>🎂 <strong>Età:</strong> <?= $age ?> anni</div>
+                        <?php endif; ?>
+
+                        <?php if (!empty($user['telegram'])): ?>
+                            <div>✈️ <strong>Telegram:</strong> <a href="https://t.me/<?= htmlspecialchars($user['telegram']) ?>" target="_blank">@<?= htmlspecialchars($user['telegram']) ?></a></div>
+                        <?php endif; ?>
                     </div>
                 </section>
             </article>
 
             <aside class="event-sidebar">
                 <section class="event-section">
-                    <div class="event-card">
-                        <h3>Gestione Account</h3>
-                        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 1rem;">
-                            <a href="logout.php" class="button primary" style="text-align: center;">Logout</a>
-                            <form method="POST" onsubmit="return confirm('Sei sicuro di voler cancellare il tuo account?');">
-                                <input type="hidden" name="action" value="delete_account">
-                                <button type="submit" class="button" style="width: 100%; background: #e74c3c; color: white;">Cancella account</button>
-                            </form>
-                        </div>
+                    <h3>Gestione Account</h3>
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 1rem;">
+                        <a href="logout.php" class="button primary" style="text-align: center;">Logout</a>
+                        <form method="POST" onsubmit="return confirm('Sei sicuro di voler cancellare il tuo account?');">
+                            <input type="hidden" name="action" value="delete_account">
+                            <button type="submit" class="button" style="width: 100%; background: #e74c3c; color: white;">Cancella account</button>
+                        </form>
                     </div>
                 </section>
             </aside>

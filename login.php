@@ -3,7 +3,7 @@ include 'db.php';
 session_start();
 
 if (isset($_SESSION['user'])) {
-    header('Location: index2.php');
+    header('Location: index.php');
     exit();
 }
 
@@ -19,6 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['user'] = $user['email'];
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['name'] = $user['name'];
+        $_SESSION['is_admin'] = (bool)($user['admin'] ?? false);
         header('Location: index.php');
         exit();
     } else {

@@ -1,0 +1,118 @@
+/* CAR OPTIONS CONTAINER & CARDS */
+
+.car-options-container {
+    max-width: 600px;
+    margin: 2rem auto;
+}
+
+.car-options-subtitle {
+    margin-bottom: 20px;
+    color: #555;
+}
+
+.option-card {
+    border: 2px solid #e0e5eb;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: #fff;
+}
+
+.option-card:hover {
+    border-color: #36bae6;
+    background: #f8fdff;
+}
+
+.option-card.selected {
+    border-color: #36bae6;
+    background: #f0f9fd;
+    box-shadow: 0 4px 12px rgba(54, 186, 230, 0.15);
+}
+
+.option-card input[type="radio"] {
+    margin-top: 4px;
+    accent-color: #36bae6;
+    transform: scale(1.2);
+}
+
+.option-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+    color: #121212;
+}
+
+.option-desc {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.seats-box {
+    display: none;
+    margin-top: 16px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e0e5eb;
+    border-radius: 8px;
+}
+
+.seats-box label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.seats-box input {
+    width: 100%;
+    max-width: 120px;
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+.actions-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.btn-confirm {
+    flex: 1;
+    padding: 14px;
+    background: #121212;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-confirm:hover {
+    background: #36bae6;
+}
+
+.btn-cancel {
+    padding: 14px 24px;
+    background: #f0f0f0;
+    color: #333;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+.btn-cancel:hover {
+    background: #e4e4e4;
+}

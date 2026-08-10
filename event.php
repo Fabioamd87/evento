@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css"
         integrity="sha256-gvEnj2axkqIj4wbYhPjbWV7zttgpzBVEgHub9AAZQD4=" crossorigin="anonymous" />
     <link rel="stylesheet" href="main.css">
-    <link rel="stylesheet" href="event.css">    
+    <link rel="stylesheet" href="events.css">    
 </head>
 
 <body>
@@ -58,7 +58,6 @@
     }
     ?>
 
-    </ul>
     <header class="event-header">
 
         <h1>
@@ -119,12 +118,13 @@
                     foreach ($participants as $participant){
                         #partecipante guidante new code
                         $participants_ids[] = $participant['id'];}
+                }
                 }?>
 
                 <div>📅 <?= date('d/m/Y', strtotime($event['date'])) ?></div>
                 <div>📍 <?= htmlspecialchars($event['city']) ?></div>
                 <div>👤 <?= htmlspecialchars($organizer['name']) ?></div>
-                <?php echo $event['car_needed']; ?>
+
                 <?php if (!empty($event['car_needed']) && ($event['car_needed'] === 'true' || $event['car_needed'] === true || $event['car_needed'] == '1')): ?>
                     <div>🚗 Auto necessaria</div>
                 <?php endif; ?>
@@ -165,7 +165,7 @@
         }
 
         foreach ($participants as $participant) {
-            if ($participant['with_car'] === 'false') {
+            if (empty($participant['car_id'])) {
                 $waiting[] = $participant;
             }
         }
@@ -178,10 +178,41 @@
 
             <?php foreach ($cars as $car): ?>
                 <div class="car-card">
-                    <div class="driver">
-                        🚗 <a href="user.php?id=<?= (int)$car['driver']['id'] ?>">
-                            <?= htmlspecialchars($car['driver']['name']) ?>
-                        </a>
+                    <div class="driver" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                        <div>
+                            🚗 <a href="user.php?id=<?= (int)$car['driver']['id'] ?>">
+                                <?= htmlspecialchars($car['driver']['name']) ?>
+                            </a>
+                            <?php if (isset($user['id']) && $user['id'] == $car['driver']['id']): ?>
+                                <small style="color: #36bae6; margin-left: 6px;">(Guidatore)</small>
+                            <?php endif; ?>
+                        </div>
+
+                        <?php 
+                        $is_my_current_car = false;
+                        if (isset($user['id']) && isset($car['passengers'])) {
+                            foreach ($car['passengers'] as $p) {
+                                if ($p['id'] == $user['id']) {
+                                    $is_my_current_car = true;
+                                    break;
+                                }
+                            }
+                        }
+                        $is_driver = (isset($user['id']) && $user['id'] == $car['driver']['id']);
+                        $is_participant = (isset($user['id']) && in_array($user['id'], $participants_ids));
+                        ?>
+
+                        <?php if ($is_my_current_car): ?>
+                            <span class="meta" style="font-size: 0.85rem; color: #27ae60; font-weight: 600;">✓ La tua auto</span>
+                        <?php elseif ($is_participant && !$is_driver && $car['free_seats'] > 0): ?>
+                            <form action="eventactions.php" method="POST" style="margin: 0;">
+                                <input type="hidden" name="event_id" value="<?= (int)$event['id'] ?>">
+                                <input type="hidden" name="car_id" value="<?= (int)$car['driver']['id'] ?>">
+                                <button type="submit" name="action" value="change_car" class="button primary" style="padding: 0.25rem 0.6rem; font-size: 0.8rem; cursor: pointer;">
+                                    Spostati qui 🚗
+                                </button>
+                            </form>
+                        <?php endif; ?>
                     </div>
 
                     <ul>
@@ -190,6 +221,9 @@
                                 <a href="user.php?id=<?= (int)$passenger['id'] ?>">
                                     <?= htmlspecialchars($passenger['name']) ?>
                                 </a>
+                                <?php if (isset($user['id']) && $passenger['id'] == $user['id']): ?>
+                                    <small style="color: #666;">(Tu)</small>
+                                <?php endif; ?>
                             </li>
                         <?php endforeach; ?>
 
@@ -215,7 +249,7 @@
             <?php endif; ?>
 
         <?php else: ?>
-
+            <!-- Caso eventi semplici (senza auto) -->
             <h2>Lista Partecipanti (<?= count($participants) ?>)</h2>
             <?php if (!empty($participants)): ?>
                 <ul>
@@ -239,15 +273,7 @@
 
 <section class="event-section">
 
-<h2>Partecipa</h2>
-
 <form action="eventactions.php" method="POST">
-
-    <!-- anche questo da togliere altrimenti uno potrebbe iscrivere altri con delle POST -->
-    <input
-        type="hidden"
-        name="user_id"
-        value="<?= (int)$user['id'] ?>">
 
     <input
         type="hidden"
@@ -302,29 +328,3 @@
 </aside>
 </section>
 </main>
-
-
-    
-    
-    <form action="eventactions.php" method="POST" >
-        <input type="hidden" name="user_id" value="<?php echo $user['id']; ?>">
-        <input type="hidden" name="event_id" value="<?php echo $_GET['id']; ?>">
-        <input type="hidden" name="car_needed" value="<?php echo $event['car_needed']; ?>">
-        
-        <?php
-            #check if the user is already in the participants list
-            if (!in_array($user['id'], $participants_ids)){
-                echo '<button type="submit" name="action" value="join">Partecipa</button>';
-            }
-            else{
-                echo '<button type="submit" name="action" value="leave">Cancellati</button>';
-            }
-
-            echo '<br><br>';
-            #if the user is the organizer he can cancel the event
-            if ($user['id'] == $event['organizer_id']){
-                echo '<button type="submit" name="action" value="delete">Cancella Evento</button>';
-            }
-        }        
-        ?>
-    </form>
