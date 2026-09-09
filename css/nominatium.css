@@ -1,0 +1,30 @@
+#search {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#results {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    margin-top: 4px;
+}
+
+.result {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.result:hover {
+    background: #f0f0f0;
+}
+
+#error {
+    color: #e74c3c;
+    margin-top: 10px;
+}

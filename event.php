@@ -50,15 +50,22 @@
     <main class="event-page">
 
     <?php
-    if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-        #get event info
-        $stmt = $pdo->prepare("SELECT * FROM events WHERE id = ?");
-        $stmt->execute([$_GET['id']]);
-        $event = $stmt->fetch(PDO::FETCH_ASSOC);
+    $event_id = (int)($_GET['id'] ?? 0);
+    $stmt = $pdo->prepare("SELECT events.*, users.name as organizer_name FROM events LEFT JOIN users ON events.organizer_id = users.id WHERE events.id = ?");
+    $stmt->execute([$event_id]);
+    $event = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$event) {
+        header('Location: events.php');
+        exit();
     }
+
+    $user = $_SESSION['user'];
+    $is_organizer = ($user['id'] == $event['organizer_id']);
+    $organizer_name = $event['organizer_name'] ?? 'Sconosciuto';
     ?>
 
-    <header class="event-header">
+    <div class="event-header">
 
         <h1>
             <?= htmlspecialchars($event['name']) ?>
@@ -68,7 +75,7 @@
             Evento pubblico
         </p>
 
-    </header>
+    </div>
 
     <section class="event-layout">
         <article class="event-content">
@@ -76,54 +83,27 @@
 
             <div class="event-info">
                 <?php
-                $stmt = $pdo->prepare("SELECT name FROM users WHERE id = ?");
-                $stmt->execute([$event['organizer_id']]);
-                $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-                if ($user){
-                    $organizer = $user;
-                }
-                else{
-                    $organizer = '';
-                }
+                $stmt = $pdo->prepare(
+                    "SELECT id,name,with_car,seats,car_id
+                    FROM users
+                    JOIN event_participants ON users.id = event_participants.user_id
+                    WHERE event_participants.event_id = ?");
+                $stmt->execute([$event['id']]);
+                $participants = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-
-                #if the event does not exist we show an error message
-                if (!$event) {
-                    echo 'Evento non esistente';
-                }
-                else{
-
-                    #get user info
-                    $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
-                    $stmt->execute([$_SESSION['user']]);
-                    $user = $stmt->fetch(PDO::FETCH_ASSOC);
-
-                    #get organizer info
-                    if ($user['id'] == $event['organizer_id']){
-                        echo "<h4>Sei l'organizzatore</h4>";
-                    } else{}
-
-                    $stmt = $pdo->prepare(
-                        "SELECT id,name,with_car,seats,car_id
-                        FROM users
-                        JOIN partecipations ON users.id = partecipations.user_id
-                        WHERE partecipations.event_id = ?");
-                    $stmt->execute([$event['id']]);
-                    $participants = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                #incollato da giu in modo da avere la variabile $participants_ids[]
                 $participants_ids = [];
                 if ($participants){
                     foreach ($participants as $participant){
-                        #partecipante guidante new code
-                        $participants_ids[] = $participant['id'];}
+                        $participants_ids[] = $participant['id'];
+                    }
                 }
-                }?>
+                ?>
 
-                <div>📅 <?= date('d/m/Y', strtotime($event['date'])) ?></div>
-                <div>📍 <?= htmlspecialchars($event['city']) ?></div>
-                <div>👤 <?= htmlspecialchars($organizer['name']) ?></div>
+                <div>📍 <?= htmlspecialchars($event['venue_name']) ?></div>
+                <div>🗺️ <?= htmlspecialchars($event['address']) ?></div>
+                <div>📅 <?= date('d/m/Y H:i', strtotime($event['start_datetime'])) ?></div>
+                <div>👤 <?= htmlspecialchars($organizer_name) ?></div>
 
                 <?php if (!empty($event['car_needed']) && ($event['car_needed'] === 'true' || $event['car_needed'] === true || $event['car_needed'] == '1')): ?>
                     <div>🚗 Auto necessaria</div>
@@ -134,7 +114,7 @@
             <h2>Descrizione</h2>
             <p>
             <?= nl2br(
-                htmlspecialchars($event['name'])
+                htmlspecialchars($event['description'])
             )?>
             </p>
     </section>
@@ -146,8 +126,7 @@
 
     if ($participants) {
         foreach ($participants as $participant) {
-            $participants_ids[] = $participant['id'];
-
+            //controllo se guidatore, nel caso creo struttura dati auto
             if ($participant['id'] == $participant['car_id']) {
                 $cars[$participant['id']] = [
                     'driver' => $participant,
@@ -182,6 +161,7 @@
                         <div>
                             🚗 <a href="user.php?id=<?= (int)$car['driver']['id'] ?>">
                                 <?= htmlspecialchars($car['driver']['name']) ?>
+                                <?php if ($car['driver']['id'] == $_SESSION['user']['id']) {echo '(Tu)';} ?>
                             </a>
                             <?php if (isset($user['id']) && $user['id'] == $car['driver']['id']): ?>
                                 <small style="color: #36bae6; margin-left: 6px;">(Guidatore)</small>
@@ -198,8 +178,9 @@
                                 }
                             }
                         }
-                        $is_driver = (isset($user['id']) && $user['id'] == $car['driver']['id']);
+                        $is_driver = (isset($user['id']) && isset($cars[$user['id']]));
                         $is_participant = (isset($user['id']) && in_array($user['id'], $participants_ids));
+
                         ?>
 
                         <?php if ($is_my_current_car): ?>
@@ -221,9 +202,6 @@
                                 <a href="user.php?id=<?= (int)$passenger['id'] ?>">
                                     <?= htmlspecialchars($passenger['name']) ?>
                                 </a>
-                                <?php if (isset($user['id']) && $passenger['id'] == $user['id']): ?>
-                                    <small style="color: #666;">(Tu)</small>
-                                <?php endif; ?>
                             </li>
                         <?php endforeach; ?>
 
@@ -241,7 +219,10 @@
                     <div class="car-card">
                         <a href="user.php?id=<?= (int)$person['id'] ?>">
                             <?= htmlspecialchars($person['name']) ?>
+                            <?php if (isset($user['id']) && $user['id'] == $person['id'])
+                            echo ' (Tu)'; ?>
                         </a>
+
                     </div>
                 <?php endforeach; ?>
             <?php else: ?>

@@ -14,6 +14,11 @@
   border-radius: 12px;
   padding: 16px;
   background: #fff;
+  margin-bottom: 1em;
+}
+
+.event-title {
+  margin-bottom: 1em;
 }
 
 .meta {
@@ -81,6 +86,47 @@
 .event-section h2 {
   margin-top: 0;
   margin-bottom: 20px;
+}
+
+/* CONTENITORE FORM CENTRATO */
+.event-form-container {
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.event-section .new_event_element {
+  margin-bottom: 1.25rem;
+}
+
+.event-section .new_event_element label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.event-section .new_event_element input,
+.event-section .new_event_element select,
+.event-section .new_event_element textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.event-section .new_event_element textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.error-message {
+  color: #e74c3c;
+  margin-top: 1rem;
+  font-weight: 500;
 }
 
 /* CARDS AUTO E PASSAGGI */

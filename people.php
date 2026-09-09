@@ -12,6 +12,7 @@ if (!isset($_SESSION['user'])) {
 $stmt = $pdo->prepare("SELECT id, name, city FROM users");
 $stmt->execute();
 $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
 <!DOCTYPE html>
 <html lang="en">

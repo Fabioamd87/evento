@@ -7,22 +7,29 @@ if (!isset($_SESSION['user'])) {
     header('Location: index.php');
     exit();
 }else{
-    $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
-    $stmt->execute([$_SESSION['user']]);
-    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    $user = $_SESSION['user'];
 }
+
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     #get user from session
-    
     $name = $_POST['name'];
-    $city = $_POST['city'];
-    $date = $_POST['date'];
     $car_needed = $_POST['car_needed'];
+    $venue_name = $_POST['venue_name'];
+    $address = $_POST['address'];
+    $city = $_POST['city'];
+    $postal_code = $_POST['postal_code'];
+    $latitude = $_POST['latitude'];
+    $longitude = $_POST['longitude'];
 
-    $stmt = $pdo->prepare("INSERT INTO events (organizer_id, name, car_needed, city, date) VALUES (?, ?, ?, ?, ?)");
+
+    $start = date('Y-m-d H:i:s', strtotime($_POST['start_datetime']));
+    $end = date('Y-m-d H:i:s', strtotime($_POST['end_datetime']));
+
+    $stmt = $pdo->prepare("INSERT INTO events (organizer_id, name, car_needed, venue_name, address, city, postal_code, latitude,  longitude, start_datetime, end_datetime) VALUES (?, ?, ?, ?, ?, ?, ?, ? ,? ,? ,?)");
+
     try {
-        $stmt->execute([$user['id'], $name, $car_needed, $city, $date]);
+        $stmt->execute([$user['id'], $name, $car_needed, $venue_name, $address, $city, $postal_code, $latitude, $longitude, $start, $end]);
         header('Location: events.php');
         exit();
     } catch (PDOException $e) {

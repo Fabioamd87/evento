@@ -38,9 +38,7 @@
     $_SESSION['event_id'] = $event_id;
 
     // Fetch user info
-    $stmtUser = $pdo->prepare("SELECT * FROM users WHERE email = ?");
-    $stmtUser->execute([$_SESSION['user']]);
-    $user = $stmtUser->fetch(PDO::FETCH_ASSOC);
+    $user = $_SESSION['user'];
 
     if (!$user) {
         header('Location: index.php');
@@ -58,7 +56,7 @@
     }
 
     // Check if user is already participating
-    $stmtPart = $pdo->prepare("SELECT * FROM partecipations WHERE user_id = ? AND event_id = ?");
+    $stmtPart = $pdo->prepare("SELECT * FROM event_participants WHERE user_id = ? AND event_id = ?");
     $stmtPart->execute([$user['id'], $event_id]);
     $alreadyPart = $stmtPart->fetch(PDO::FETCH_ASSOC);
 
@@ -87,10 +85,10 @@
 
     <div class="page-content">
         <main class="event-page">
-            <header class="event-header">
+            <div class="event-header">
                 <h1><?= htmlspecialchars($event['name']) ?></h1>
                 <p class="event-subtitle">📍 <?= htmlspecialchars($event['city']) ?> • 📅 <?= date('d/m/Y', strtotime($event['date'])) ?></p>
-            </header>
+            </div>
 
             <div class="car-options-container">
                 <section class="event-section">

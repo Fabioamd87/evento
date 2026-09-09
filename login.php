@@ -11,16 +11,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = $_POST['email'];
     $password = $_POST['password'];
 
-    $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
+    $stmt = $pdo->prepare("SELECT password FROM users WHERE email = ?");
     $stmt->execute([$username]);
-    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    $user_password = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($user && password_verify($password, $user['password'])) {
-        $_SESSION['user'] = $user['email'];
-        $_SESSION['user_id'] = $user['id'];
-        $_SESSION['name'] = $user['name'];
-        $_SESSION['is_admin'] = (bool)($user['admin'] ?? false);
-        header('Location: index.php');
+    if ($user_password && password_verify($password, $user_password['password'])) {
+
+        $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
+        $stmt->execute([$username]);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    // Salvataggio sicuro e completo dei dati dell'utente in sessione
+        $_SESSION['user'] = [
+            'id' => (int)$user['id'],
+            'name' => $user['name'],
+            'email' => $user['email'],
+            'city' => $user['city'] ?? '',
+            'birthday' => $user['birthday'] ?? '',
+            'telegram' => $user['telegram'] ?? '',
+            'event_organizer' => (bool)$user['event_organizer'],
+            'admin' => (bool)$user['admin']
+        ];
+        //retrocompatibilità?
+        //$_SESSION['user_id'] = (int)$user['id'];
+        //$_SESSION['name'] = $user['name'];
+        //$_SESSION['admin'] = (bool)$user['admin'];
+
+        header('Location: events.php');
         exit();
     } else {
         $error = 'Credenziali non valide.';

@@ -6,9 +6,7 @@ if (!isset($_SESSION['user'])) {
     exit();
 }
 
-$stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
-$stmt->execute([$_SESSION['user']]);
-$user = $stmt->fetch(PDO::FETCH_ASSOC);
+$user = $_SESSION['user'];
 
 $data = json_decode(file_get_contents('php://input'), true);
 

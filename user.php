@@ -12,7 +12,7 @@ if (!isset($_SESSION['user'])) {
 $user = null;
 if (isset($_GET['id'])) {
     $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
-    $stmt->execute([$_GET['id']]);
+    $stmt->execute([(int)$_GET['id']]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
@@ -84,9 +84,9 @@ if ($user) {
             <h1>Utente non trovato</h1>
             <p><a href="people.php">Torna alla lista persone</a></p>
         <?php else: ?>
-            <header class="event-header">
+            <div class="event-header">
                 <h1><?= htmlspecialchars($user['name']) ?></h1>
-            </header>
+            </div>
 
             <section class="event-layout" style="margin-top: 1.5rem;">
                 <article class="event-content">

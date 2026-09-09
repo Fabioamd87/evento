@@ -9,9 +9,7 @@ if (!isset($_SESSION['user'])) {
     exit();
 }
 
-$stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
-$stmt->execute([$_SESSION['user']]);
-$user = $stmt->fetch(PDO::FETCH_ASSOC);
+$user = $_SESSION['user'];
 
 # Delete account
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'delete_account') {
@@ -115,10 +113,10 @@ foreach ($possible_paths as $path) {
     </header>
 
     <div class="page-content">
-        <header class="event-header">
+        <div class="event-header">
             <h1><?= htmlspecialchars($user['name']) ?></h1>
             <p class="event-subtitle">Profilo personale</p>
-        </header>
+        </div>
 
         <section class="event-layout" style="margin-top: 1.5rem;">
             <article class="event-content">

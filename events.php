@@ -45,49 +45,36 @@
                     exit();
                 }
 
-                $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
-                $stmt->execute([$_SESSION['user']]);
-                $user = $stmt->fetch(PDO::FETCH_ASSOC);
+                $user = $_SESSION['user'];
 
-                $stmt = $pdo->prepare("SELECT * FROM events");
+                $stmt = $pdo->prepare("SELECT events.*, users.name as organizer_name FROM events LEFT JOIN users ON events.organizer_id = users.id ORDER BY events.id DESC");
                 $stmt->execute();
                 $events = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
             ?>
-            
             
             <p>
             <div class="events">
 
-            <?php foreach ($events as $event):
-                //cerco se esiste un organizzatore con quell'id
-                $stmt = $pdo->prepare("SELECT name FROM users WHERE id = ?");
-                $stmt->execute([$event['organizer_id']]);
-                $organizer = $stmt->fetch(PDO::FETCH_ASSOC);
-
-                if ($organizer){
-                    ;
-                }
-                else{
-                    $organizer['name'] = '?';
-                }
-            ?>
+            <?php foreach ($events as $event): ?>
                 <article class="event-card">
 
+                    <div class="event-title">
                     <h3>
                         <a href="event.php?id=<?= (int)$event['id'] ?>">
                             <?= htmlspecialchars($event['name']) ?>
                         </a>
                     </h3>
-
+                    </div>
                     <div class="meta">
                         <span>
-                            📅 <?= date('d/m/Y', strtotime($event['date'])) ?>
+                            📅 <?= date('d/m/Y H:i', strtotime($event['start_datetime'])) ?>
                         </span>
                         <span>
                             📍 <?= htmlspecialchars($event['city']) ?>
                         </span>
                         <span>
-                            👤 <?= htmlspecialchars($organizer['name']) ?>
+                            👤 <?= htmlspecialchars($event['organizer_name'] ?? '?') ?>
                         </span>
                     </div>
                 </article>

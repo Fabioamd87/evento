@@ -7,9 +7,7 @@ if (!isset($_SESSION['user'])) {
     exit();
 }
 
-$stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
-$stmt->execute([$_SESSION['user']]);
-$user = $stmt->fetch(PDO::FETCH_ASSOC);
+$user = $_SESSION['user'];
 
 $target_dir = "userpics/";
 $source_file = $target_dir . basename($_FILES["fileToUpload"]["name"]);

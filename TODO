@@ -1,2 +1,5 @@
 fix I need a car option
 migrare i CSS su folder dedicata
+
+NB: Se sei un autista, non devi aver la possibilità di cambiare auto
+Se un autista rinuncia, i passeggeri devono rimanere senza auto (rimuovere il car_id dalla partecipazione)
